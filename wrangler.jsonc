@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cinemaplus",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  }
+  // لربط قاعدة بيانات Cloudflare D1 من الكود أو لوحة التحكم:
+  // في لوحة Cloudflare Workers -> Settings -> Bindings -> Add -> D1 Database
+  // اسم الربط (Variable name): DB
+  // أو أزل التعليق أدناه بعد وضع database_id الخاص بك:
+  // ,
+  // "d1_databases": [
+  //   {
+  //     "binding": "DB",
+  //     "database_name": "cinemaplus-db",
+  //     "database_id": "PUT_YOUR_D1_DATABASE_ID_HERE"
+  //   }
+  // ]
+  // (اختياري) إذا كنت تفضل استخدام KV بدلاً من D1 فأنشئ ربطاً باسم KV:
+  // ,
+  // "kv_namespaces": [
+  //   {
+  //     "binding": "KV",
+  //     "id": "PUT_YOUR_KV_NAMESPACE_ID_HERE"
+  //   }
+  // ]
+}

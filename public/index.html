@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أتمتة حالات واتساب — إدارة متعددة للحسابات</title>
+    <meta
+      name="description"
+      content="لوحة تحكم فورية لإدارة حتى 100 حساب واتساب عبر رمز الاقتران مع المشاهدة التلقائية والتفاعل بقلوب ملونة متنوعة وسجل نشاط مباشر."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="أتمتة حالات واتساب — إدارة متعددة للحسابات" />
+    <meta
+      property="og:description"
+      content="ربط فوري عبر رمز الاقتران مع تحكم مستقل لكل رقم في المشاهدة التلقائية والتفاعل بقلوب ملونة متنوعة."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['Cairo', 'sans-serif'],
+              sans: ['Tajawal', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: 'Tajawal', sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: 'Cairo', sans-serif;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600/15 selection:text-emerald-900">
+    <!-- Top Bar (3-zone contract) -->
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-3.5">
+        <!-- Zone 1: Brand Wordmark -->
+        <a
+          href="#pairing-section"
+          class="font-display shrink-0 whitespace-nowrap text-base font-extrabold tracking-tight text-slate-900 sm:text-lg"
+        >
+          أتمتة حالات واتساب
+        </a>
+
+        <!-- Zone 2: Navigation Links -->
+        <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
+          <a
+            href="#pairing-section"
+            class="shrink-0 whitespace-nowrap transition-colors duration-150 hover:text-slate-900 hover:underline underline-offset-4"
+          >
+            إضافة رقم جديد
+          </a>
+          <a
+            href="#accounts-section"
+            class="shrink-0 whitespace-nowrap transition-colors duration-150 hover:text-slate-900 hover:underline underline-offset-4"
+          >
+            الحسابات النشطة
+          </a>
+          <a
+            href="#activity-section"
+            class="shrink-0 whitespace-nowrap transition-colors duration-150 hover:text-slate-900 hover:underline underline-offset-4"
+          >
+            سجل النشاط
+          </a>
+          <a
+            href="#guide-section"
+            class="shrink-0 whitespace-nowrap transition-colors duration-150 hover:text-slate-900 hover:underline underline-offset-4"
+          >
+            طريقة الربط
+          </a>
+        </nav>
+
+        <!-- Zone 3: Primary Actions -->
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          <span
+            id="copyHtmlToast"
+            role="status"
+            aria-live="polite"
+            class="hidden whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800"
+          >
+            تم نسخ الكود بنجاح!
+          </span>
+          <button
+            id="copyHtmlBtn"
+            type="button"
+            class="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-sm"
+          >
+            نسخ كود HTML
+          </button>
+          <button
+            id="headerPrimaryAction"
+            type="button"
+            class="inline-flex min-h-[38px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-emerald-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-sm"
+          >
+            ربط رقم جديد
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+
+      <!-- Page Title & Capacity / Live Server Banner -->
+      <section class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h1 class="font-display text-2xl font-extrabold text-slate-900 sm:text-3xl" style="text-wrap: balance">
+            مركز إدارة حسابات أتمتة حالات واتساب
+          </h1>
+          <p class="mt-1.5 text-sm text-slate-600 sm:text-base">
+            إدارة متزامنة حتى 100 رقم واتساب، مع تحكم مستقل لكل رقم في المشاهدة التلقائية والتفاعل بقلوب ملونة متنوعة 💖.
+          </p>
+        </div>
+
+        <!-- Live Accounts Counter, Socket Status & Cloud Server Settings Trigger -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div
+            class="flex flex-wrap items-center gap-2.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 sm:gap-3 sm:px-4 sm:py-2.5"
+            role="status"
+            aria-live="polite"
+          >
+            <span class="font-bold text-slate-900">
+              الحسابات المربوطة:
+              <span id="accountsCounter" dir="ltr" class="font-mono tabular-nums text-emerald-700">0 / 100</span>
+            </span>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span class="text-xs text-slate-600">
+              المتصلة الآن:
+              <span id="connectedCounter" class="font-mono tabular-nums font-semibold text-slate-900">0</span>
+            </span>
+            <span class="text-slate-300" aria-hidden="true">·</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span id="socketDot" class="h-2 w-2 shrink-0 rounded-full bg-amber-400 animate-pulse" aria-hidden="true"></span>
+              <span id="socketIndicator" class="whitespace-nowrap text-xs text-slate-600">جاري المزامنة...</span>
+            </span>
+          </div>
+
+          <button
+            id="openServerSettingsBtn"
+            type="button"
+            class="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:text-sm"
+          >
+            <svg class="h-4 w-4 shrink-0 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>إعدادات السيرفر</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Actionable Cloud Server Setup / Connection Guidance Banner -->
+      <section
+        id="serverConfigBanner"
+        class="hidden rounded-xl border border-amber-200 bg-amber-50/90 p-4 sm:p-5"
+        role="region"
+        aria-label="حالة إعداد الخادم السحابي"
+      >
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 space-y-1">
+            <h2 id="serverBannerTitle" class="font-display text-sm font-bold text-amber-950 sm:text-base">
+              يلزم ضبط رابط السيرفر السحابي الدائم
+            </h2>
+            <p id="serverBannerMessage" class="text-xs leading-relaxed text-amber-900 sm:text-sm">
+              عند تشغيل اللوحة كملف مستقل أو داخل تطبيق APK، يجب ربطها بخادم Node.js دائم (https://...) والتحقق من استجابة المسار /api/state.
+            </p>
+          </div>
+          <button
+            id="bannerOpenSettingsBtn"
+            type="button"
+            class="inline-flex min-h-[42px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-amber-700 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-amber-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600 focus-visible:ring-offset-2 sm:text-sm"
+          >
+            فتح إعدادات السيرفر
+          </button>
+        </div>
+      </section>
+
+      <!-- Add New Number / Generate Pairing Code Box -->
+      <section id="pairing-section" class="rounded-xl border border-slate-200 bg-white p-6">
+        <div class="flex flex-col gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-display text-lg font-bold text-slate-900">إضافة رقم جديد وطلب رمز الاقتران</h2>
+            <p class="mt-0.5 text-sm text-slate-600">
+              أدخل رقم الواتساب متضمناً رمز الدولة لإنشاء جلسة مستقلة وإصدار رمز ربط مكون من 8 خانات فوراً.
+            </p>
+          </div>
+          <span class="text-xs font-medium text-slate-500">
+            تُحفظ كل جلسة في مجلد مستقل وتُستعاد تلقائياً عند إعادة التشغيل
+          </span>
+        </div>
+
+        <form id="pairingForm" class="mt-5 space-y-4">
+          <div>
+            <label for="phoneInput" class="block text-sm font-semibold text-slate-800">
+              رقم الهاتف مع رمز الدولة (بدون علامة + أو أصفار بادئة)
+            </label>
+            <div class="mt-2 flex flex-col gap-3 sm:flex-row">
+              <input
+                id="phoneInput"
+                name="phoneNumber"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                dir="ltr"
+                placeholder="9665XXXXXXXX"
+                required
+                class="font-mono w-full flex-1 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-left text-base text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              />
+              <button
+                id="requestCodeBtn"
+                type="submit"
+                class="inline-flex min-h-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white transition-colors duration-150 hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                طلب رمز الربط
+              </button>
+            </div>
+            <p class="mt-2 text-xs text-slate-500">
+              أمثلة: <span dir="ltr" class="font-mono text-slate-700">966501234567</span> ·
+              <span dir="ltr" class="font-mono text-slate-700">201012345678</span> ·
+              <span dir="ltr" class="font-mono text-slate-700">971501234567</span>
+            </p>
+          </div>
+
+          <!-- Error Alert -->
+          <div
+            id="pairingErrorBox"
+            class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
+            role="alert"
+          ></div>
+        </form>
+
+        <!-- Latest Generated Pairing Code Box -->
+        <div
+          id="pairingCodeBox"
+          class="mt-5 hidden rounded-lg border border-amber-200 bg-amber-50/70 p-5"
+        >
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold text-amber-800">
+                رمز الاقتران المؤقت للرقم
+                <span id="pairingCodePhone" dir="ltr" class="font-mono font-bold text-slate-900"></span>
+              </p>
+              <p
+                id="pairingCodeValue"
+                dir="ltr"
+                class="font-mono tabular-nums mt-1 text-3xl font-bold tracking-[0.2em] text-slate-900 sm:text-4xl"
+              >
+                ---- ----
+              </p>
+            </div>
+            <button
+              id="copyCodeBtn"
+              type="button"
+              class="inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-amber-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition-colors duration-150 hover:bg-amber-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+            >
+              نسخ الرمز
+            </button>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-amber-900">
+            افتح تطبيق واتساب على الهاتف المعني &larr; الأجهزة المرتبطة &larr; ربط جهاز &larr; الربط برقم الهاتف بدلاً من ذلك، ثم أدخل الرمز أعلاه.
+          </p>
+        </div>
+      </section>
+
+      <!-- Unified Global 3-Metric Counter Strip -->
+      <section aria-label="إحصائيات جميع الحسابات" class="rounded-xl border border-slate-200 bg-white">
+        <div class="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-x-reverse sm:divide-y-0">
+          <div class="px-6 py-5">
+            <p class="text-xs font-medium text-slate-500">إجمالي الحالات المستلمة</p>
+            <p id="statTotal" class="font-mono tabular-nums mt-1.5 text-3xl font-bold text-slate-900">0</p>
+          </div>
+          <div class="px-6 py-5">
+            <p class="text-xs font-medium text-slate-500">حالات تمت مشاهدتها</p>
+            <p id="statViewed" class="font-mono tabular-nums mt-1.5 text-3xl font-bold text-emerald-700">0</p>
+          </div>
+          <div class="px-6 py-5">
+            <p class="text-xs font-medium text-slate-500">تفاعلات القلوب المرسلة 💖</p>
+            <p id="statLiked" class="font-mono tabular-nums mt-1.5 text-3xl font-bold text-rose-600">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Accounts Grid Section -->
+      <section id="accounts-section" class="space-y-4">
+        <div class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-6 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 class="font-display text-lg font-bold text-slate-900">الحسابات النشطة والمربوطة</h2>
+            <p class="mt-0.5 text-sm text-slate-600">
+              تحكم بشكل مستقل في خيارات المشاهدة التلقائية والتفاعل بالقلوب الملونة أو قم بفصل أي رقم في أي وقت.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <input
+              id="accountSearchInput"
+              type="search"
+              placeholder="ابحث برقم الحساب أو الاسم..."
+              class="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 sm:w-52"
+            />
+            <div class="flex items-center gap-1 rounded-lg bg-slate-100 p-1" role="group" aria-label="تصفية الحسابات">
+              <button
+                type="button"
+                data-account-filter="all"
+                class="account-filter-tab min-h-[32px] whitespace-nowrap rounded-md bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm transition-colors"
+              >
+                الكل
+              </button>
+              <button
+                type="button"
+                data-account-filter="connected"
+                class="account-filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
+              >
+                متصل
+              </button>
+              <button
+                type="button"
+                data-account-filter="waiting_pairing"
+                class="account-filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
+              >
+                بانتظار الربط
+              </button>
+              <button
+                type="button"
+                data-account-filter="disconnected"
+                class="account-filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
+              >
+                أخرى
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Grid of Account Cards -->
+        <div id="accountsGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <!-- Account cards injected cleanly via DOM API -->
+        </div>
+
+        <!-- Empty Accounts State -->
+        <div
+          id="emptyAccountsState"
+          class="rounded-xl border border-slate-200 bg-white px-6 py-14 text-center"
+        >
+          <p class="font-display text-base font-bold text-slate-800">لا توجد حسابات مربوطة حالياً</p>
+          <p class="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
+            أدخل أول رقم واتساب في القسم أعلاه للحصول على رمز الاقتران وإضافته إلى لوحة التحكم.
+          </p>
+        </div>
+      </section>
+
+      <!-- Live Activity Log Feed -->
+      <section id="activity-section" class="rounded-xl border border-slate-200 bg-white">
+        <div class="flex flex-col gap-4 border-b border-slate-200 p-6 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 class="font-display text-lg font-bold text-slate-900">سجل النشاط المباشر</h2>
+            <p class="mt-0.5 text-sm text-slate-600">
+              عرض لحظي يوضح أي حساب مربوط قام بالمشاهدة أو التفاعل بالقلوب الملونة مع التوقيت الدقيق.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Search Input -->
+            <input
+              id="logSearchInput"
+              type="search"
+              placeholder="ابحث بالحساب أو جهة الاتصال..."
+              class="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20 sm:w-56"
+            />
+
+            <!-- Segmented Filter Tabs -->
+            <div class="flex items-center gap-1 rounded-lg bg-slate-100 p-1" role="group" aria-label="تصفية السجل">
+              <button
+                type="button"
+                data-filter="all"
+                class="filter-tab min-h-[32px] whitespace-nowrap rounded-md bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm transition-colors"
+              >
+                الكل
+              </button>
+              <button
+                type="button"
+                data-filter="liked"
+                class="filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
+              >
+                الإعجابات
+              </button>
+              <button
+                type="button"
+                data-filter="viewed"
+                class="filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
+              >
+                المشاهدات
+              </button>
+              <button
+                type="button"
+                data-filter="error"
+                class="filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900"
+              >
+                أخطاء
+              </button>
+            </div>
+
+            <button
+              id="clearLogsBtn"
+              type="button"
+              class="inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+            >
+              مسح السجل
+            </button>
+          </div>
+        </div>
+
+        <!-- Log Feed -->
+        <div id="logContainer" class="divide-y divide-slate-100">
+          <!-- Populated dynamically via safe DOM nodes -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyLogState" class="px-6 py-14 text-center">
+          <p class="font-display text-base font-bold text-slate-800">لا توجد أحداث مسجلة حتى الآن</p>
+          <p class="mx-auto mt-1.5 max-w-md text-sm text-slate-500">
+            فور ربط حساب أو أكثر ونشر جهات الاتصال لحالات جديدة، ستظهر كافة العمليات هنا مع توضيح رقم الحساب المنفّذ.
+          </p>
+        </div>
+      </section>
+
+      <!-- Step-by-Step Pairing & Deployment Guide -->
+      <section id="guide-section" class="rounded-xl border border-slate-200 bg-white p-6">
+        <h2 class="font-display text-lg font-bold text-slate-900">خطوات ربط الحسابات والتشغيل السحابي</h2>
+        <div class="mt-4 grid grid-cols-1 gap-6 border-t border-slate-100 pt-5 md:grid-cols-3">
+          <div>
+            <p class="text-sm font-bold text-slate-900">01. إضافة الرقم وطلب الرمز</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-600">
+              أدخل رقم الهاتف مع رمز الدولة بدون علامة الجمع، وسيتم إنشاء جلسة معزولة وإصدار رمز اقتران من 8 خانات.
+            </p>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900">02. تأكيد الربط من واتساب</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-600">
+              افتح الأجهزة المرتبطة في واتساب على الهاتف واختر الربط برقم الهاتف ثم أدخل الرمز الظاهر.
+            </p>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-900">03. خادم دائم + تخزين DATA_DIR</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-600">
+              شغّل الخادم على استضافة دائمة مع قرص تخزين (DATA_DIR)، واضبط رابط https الدائم من إعدادات السيرفر قبل تغليف APK.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cloud Server Settings Modal -->
+    <div
+      id="serverSettingsModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="serverModalTitle"
+    >
+      <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 shadow-xl sm:p-6">
+        <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="min-w-0">
+            <h2 id="serverModalTitle" class="font-display text-lg font-bold text-slate-900">
+              إعدادات السيرفر السحابي
+            </h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              إدارة رابط الخادم الخلفي للاتصال المباشر والمزامنة عبر الويب أو تطبيق APK.
+            </p>
+          </div>
+          <button
+            id="closeServerModalBtn"
+            type="button"
+            aria-label="إغلاق إعدادات السيرفر"
+            class="inline-flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <div class="rounded-lg border border-slate-200 bg-slate-50 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+              <span class="font-semibold text-slate-800">الرابط النشط حالياً:</span>
+              <span id="runtimeEnvironmentLabel" class="font-medium text-slate-500">متصفح ويب</span>
+            </div>
+            <p
+              id="currentActiveServerUrl"
+              dir="ltr"
+              class="font-mono mt-1.5 break-all text-left text-xs font-semibold text-slate-900"
+            >
+              غير مضبوط
+            </p>
+          </div>
+
+          <div>
+            <label for="customServerUrlInput" class="block text-sm font-semibold text-slate-800">
+              رابط الخادم الخلفي (Backend URL)
+            </label>
+            <input
+              id="customServerUrlInput"
+              type="url"
+              inputmode="url"
+              dir="ltr"
+              placeholder="https://your-whatsapp-bot.onrender.com"
+              class="font-mono mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-left text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-500">
+              أدخل رابط الخادم السحابي الدائم بصيغة <span dir="ltr" class="font-mono text-slate-700">https://...</span> دون شرطة مائلة في النهاية. يتم التحقق من <span dir="ltr" class="font-mono text-slate-700">/api/state</span> و Socket.IO.
+            </p>
+          </div>
+
+          <div
+            id="serverModalPreviewWarning"
+            class="hidden rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900"
+            role="note"
+          >
+            تنبيه: الروابط المؤقتة مثل <span dir="ltr" class="font-mono font-semibold">*.run.app</span> أو المحلية تتوقف عند انتهاء جلسة المعاينة ولا تصلح كخادم دائم لتطبيق APK. استخدم رابط استضافة دائم.
+          </div>
+
+          <div
+            id="serverTestResult"
+            class="hidden rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed font-medium"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <div class="flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
+            <button
+              id="saveServerBtn"
+              type="button"
+              class="inline-flex min-h-[42px] flex-1 items-center justify-center whitespace-nowrap rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:text-sm"
+            >
+              حفظ وتطبيق
+            </button>
+            <button
+              id="testServerBtn"
+              type="button"
+              class="inline-flex min-h-[42px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:text-sm"
+            >
+              اختبار الاتصال
+            </button>
+            <button
+              id="resetServerBtn"
+              type="button"
+              class="inline-flex min-h-[42px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+            >
+              إعادة للافتراضي
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mx-auto max-w-7xl px-4 py-6 text-xs text-slate-500 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-2 border-t border-slate-200 pt-5 sm:flex-row sm:items-center">
+        <span>لوحة أتمتة حالات واتساب متعددة الجلسات · Socket.IO و Baileys</span>
+        <span>استخدم الأداة بمسؤولية ووفق سياسات الاستخدام المناسبة لحساباتك.</span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.8.4/socket.io.min.js"></script>
+    <script>
+      (function () {
+        const STORAGE_SERVER_URL_KEY = 'wa_bot_server_url';
+        // اضبط رابط الخادم الدائم هنا قبل تغليف APK (مثال: 'https://your-service.onrender.com')
+        const DEFAULT_CLOUD_SERVER_URL = '';
+
+        const isStandaloneOrApk =
+          !window.location.protocol.startsWith('http') ||
+          window.location.hostname === 'appassets.androidplatform.net' ||
+          Boolean(window.Capacitor || window.cordova);
+
+        function sanitizeServerUrl(val) {
+          return String(val || '').trim().replace(/\/+$/, '');
+        }
+
+        function isValidServerUrl(val) {
+          try {
+            const parsed = new URL(val);
+            return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+          } catch {
+            return false;
+          }
+        }
+
+        function isTemporaryPreviewUrl(val) {
+          try {
+            const host = new URL(val).hostname.toLowerCase();
+            return (
+              host.endsWith('.run.app') ||
+              host === 'localhost' ||
+              host === '127.0.0.1' ||
+              host === '[::1]'
+            );
+          } catch {
+            return false;
+          }
+        }
+
+        function getConfiguredDefaultUrl() {
+          const explicitDefault = sanitizeServerUrl(DEFAULT_CLOUD_SERVER_URL);
+          if (explicitDefault && isValidServerUrl(explicitDefault)) {
+            return explicitDefault;
+          }
+          if (!isStandaloneOrApk && window.location.protocol.startsWith('http')) {
+            return sanitizeServerUrl(window.location.origin);
+          }
+          return '';
+        }
+
+        function resolveInitialBackendUrl() {
+          let saved = '';
+          try {
+            saved = sanitizeServerUrl(localStorage.getItem(STORAGE_SERVER_URL_KEY) || '');
+          } catch {
+            saved = '';
+          }
+
+          if (saved && isValidServerUrl(saved)) {
+            // Never rely on temporary preview *.run.app URLs as a permanent APK backend
+            if (isStandaloneOrApk && isTemporaryPreviewUrl(saved)) {
+              return getConfiguredDefaultUrl();
+            }
+            return saved;
+          }
+
+          return getConfiguredDefaultUrl();
+        }
+
+        let activeBackendUrl = resolveInitialBackendUrl();
+        let socket = null;
+        let pendingPairingPhone = null;
+        let reconnectAttemptCount = 0;
+        let heartbeatTimer = null;
+
+        // Client State
+        let maxSessions = 100;
+        /** @type {Map<string, any>} */
+        const sessionsMap = new Map();
+        let globalStats = {
+          activeAccounts: 0,
+          connectedAccounts: 0,
+          totalStatuses: 0,
+          viewedCount: 0,
+          likedCount: 0,
+        };
+        let logs = [];
+        let activeLatestPairing = null; // { phoneNumber, displayPhone, code }
+        let pendingDeletePhone = null;
+        let deletingPhone = null;
+
+        let accountFilter = 'all';
+        let accountSearchQuery = '';
+        let logFilter = 'all';
+        let logSearchQuery = '';
+
+        // DOM Elements
+        const accountsCounter = document.getElementById('accountsCounter');
+        const connectedCounter = document.getElementById('connectedCounter');
+        const socketDot = document.getElementById('socketDot');
+        const socketIndicator = document.getElementById('socketIndicator');
+        const headerPrimaryAction = document.getElementById('headerPrimaryAction');
+        const copyHtmlBtn = document.getElementById('copyHtmlBtn');
+        const copyHtmlToast = document.getElementById('copyHtmlToast');
+        let copyHtmlTimer = null;
+
+        const openServerSettingsBtn = document.getElementById('openServerSettingsBtn');
+        const serverConfigBanner = document.getElementById('serverConfigBanner');
+        const serverBannerTitle = document.getElementById('serverBannerTitle');
+        const serverBannerMessage = document.getElementById('serverBannerMessage');
+        const bannerOpenSettingsBtn = document.getElementById('bannerOpenSettingsBtn');
+
+        const serverSettingsModal = document.getElementById('serverSettingsModal');
+        const closeServerModalBtn = document.getElementById('closeServerModalBtn');
+        const currentActiveServerUrl = document.getElementById('currentActiveServerUrl');
+        const runtimeEnvironmentLabel = document.getElementById('runtimeEnvironmentLabel');
+        const customServerUrlInput = document.getElementById('customServerUrlInput');
+        const serverModalPreviewWarning = document.getElementById('serverModalPreviewWarning');
+        const serverTestResult = document.getElementById('serverTestResult');
+        const saveServerBtn = document.getElementById('saveServerBtn');
+        const testServerBtn = document.getElementById('testServerBtn');
+        const resetServerBtn = document.getElementById('resetServerBtn');
+
+        const pairingForm = document.getElementById('pairingForm');
+        const phoneInput = document.getElementById('phoneInput');
+        const requestCodeBtn = document.getElementById('requestCodeBtn');
+        const pairingErrorBox = document.getElementById('pairingErrorBox');
+        const pairingCodeBox = document.getElementById('pairingCodeBox');
+        const pairingCodePhone = document.getElementById('pairingCodePhone');
+        const pairingCodeValue = document.getElementById('pairingCodeValue');
+        const copyCodeBtn = document.getElementById('copyCodeBtn');
+
+        const statTotal = document.getElementById('statTotal');
+        const statViewed = document.getElementById('statViewed');
+        const statLiked = document.getElementById('statLiked');
+
+        const accountSearchInput = document.getElementById('accountSearchInput');
+        const accountFilterTabs = document.querySelectorAll('.account-filter-tab');
+        const accountsGrid = document.getElementById('accountsGrid');
+        const emptyAccountsState = document.getElementById('emptyAccountsState');
+
+        const logSearchInput = document.getElementById('logSearchInput');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const clearLogsBtn = document.getElementById('clearLogsBtn');
+        const logContainer = document.getElementById('logContainer');
+        const emptyLogState = document.getElementById('emptyLogState');
+
+        // Helpers
+        function formatTime(isoString) {
+          try {
+            const d = new Date(isoString);
+            return d.toLocaleTimeString('en-GB', {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+            });
+          } catch {
+            return '--:--:--';
+          }
+        }
+
+        function showError(msg) {
+          if (!msg) {
+            pairingErrorBox.classList.add('hidden');
+            pairingErrorBox.textContent = '';
+            return;
+          }
+          pairingErrorBox.textContent = msg;
+          pairingErrorBox.classList.remove('hidden');
+        }
+
+        function normalizePhoneNumber(val) {
+          const westernized = String(val || '')
+            .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+            .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+          let digits = westernized.replace(/[^\d]/g, '');
+          digits = digits.replace(/^0+/, '');
+          return digits;
+        }
+
+        function removeSessionFromUI(rawPhone) {
+          const cleanPhone = normalizePhoneNumber(rawPhone);
+          if (cleanPhone) {
+            sessionsMap.delete(cleanPhone);
+            if (normalizePhoneNumber(activeLatestPairing?.phoneNumber) === cleanPhone) {
+              activeLatestPairing = null;
+            }
+            if (normalizePhoneNumber(pendingDeletePhone) === cleanPhone) {
+              pendingDeletePhone = null;
+            }
+            if (normalizePhoneNumber(deletingPhone) === cleanPhone) {
+              deletingPhone = null;
+            }
+          }
+          globalStats.activeAccounts = sessionsMap.size;
+          globalStats.connectedAccounts = Array.from(sessionsMap.values()).filter(
+            (s) => s.connectionStatus === 'connected'
+          ).length;
+
+          renderGlobalStats();
+          renderPairingCodeBanner();
+          renderAccountsGrid();
+        }
+
+        function renderGlobalStats() {
+          accountsCounter.textContent = `${sessionsMap.size} / ${maxSessions}`;
+          connectedCounter.textContent = String(globalStats.connectedAccounts ?? 0);
+          statTotal.textContent = String(globalStats.totalStatuses ?? 0);
+          statViewed.textContent = String(globalStats.viewedCount ?? 0);
+          statLiked.textContent = String(globalStats.likedCount ?? 0);
+        }
+
+        function renderPairingCodeBanner() {
+          if (!activeLatestPairing || !activeLatestPairing.code) {
+            pairingCodeBox.classList.add('hidden');
+            return;
+          }
+          const linkedSession = sessionsMap.get(activeLatestPairing.phoneNumber);
+          if (!linkedSession || linkedSession.connectionStatus === 'connected') {
+            activeLatestPairing = null;
+            pairingCodeBox.classList.add('hidden');
+            return;
+          }
+          pairingCodePhone.textContent = activeLatestPairing.displayPhone || `+${activeLatestPairing.phoneNumber}`;
+          pairingCodeValue.textContent = activeLatestPairing.code;
+          pairingCodeBox.classList.remove('hidden');
+        }
+
+        function getStatusVisual(status) {
+          if (status === 'connected') {
+            return {
+              dotClass: 'bg-emerald-600',
+              textClass: 'text-emerald-700',
+              label: 'متصل',
+            };
+          }
+          if (status === 'waiting_pairing') {
+            return {
+              dotClass: 'bg-amber-500',
+              textClass: 'text-amber-700',
+              label: 'بانتظار الربط',
+            };
+          }
+          if (status === 'connecting') {
+            return {
+              dotClass: 'bg-amber-500',
+              textClass: 'text-amber-700',
+              label: 'جاري الاتصال',
+            };
+          }
+          return {
+            dotClass: 'bg-slate-400',
+            textClass: 'text-slate-600',
+            label: 'غير متصل',
+          };
+        }
+
+        function createToggleRow(phoneNumber, settingKey, labelText, checked) {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 py-2.5';
+
+          const label = document.createElement('span');
+          label.className = 'text-xs font-semibold text-slate-800';
+          label.textContent = labelText;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'switch');
+          btn.setAttribute('aria-checked', String(checked));
+          btn.setAttribute('aria-label', `${labelText} للحساب +${phoneNumber}`);
+          btn.className = `relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+            checked ? 'bg-emerald-600' : 'bg-slate-300'
+          }`;
+
+          const knob = document.createElement('span');
+          knob.className = `pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition-transform duration-150 ${
+            checked ? '-translate-x-5' : '-translate-x-1'
+          }`;
+          btn.appendChild(knob);
+
+          btn.addEventListener('click', () => {
+            const session = sessionsMap.get(phoneNumber);
+            if (!session) return;
+            const nextVal = !Boolean(session.settings?.[settingKey]);
+            session.settings[settingKey] = nextVal;
+            renderAccountsGrid();
+            if (socket) {
+              socket.emit('toggle-setting', {
+                phoneNumber,
+                key: settingKey,
+                value: nextVal,
+              });
+            }
+          });
+
+          row.appendChild(label);
+          row.appendChild(btn);
+          return row;
+        }
+
+        function matchesAccountFilter(session) {
+          if (accountFilter === 'connected' && session.connectionStatus !== 'connected') return false;
+          if (accountFilter === 'waiting_pairing' && session.connectionStatus !== 'waiting_pairing') return false;
+          if (
+            accountFilter === 'disconnected' &&
+            (session.connectionStatus === 'connected' || session.connectionStatus === 'waiting_pairing')
+          ) {
+            return false;
+          }
+
+          if (accountSearchQuery) {
+            const q = accountSearchQuery.toLowerCase();
+            const haystack = `${session.phoneNumber} ${session.displayPhone} ${
+              session.connectedUser?.name || ''
+            }`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        }
+
+        function buildAccountCard(session) {
+          const card = document.createElement('article');
+          card.className = 'flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5';
+
+          const topSection = document.createElement('div');
+
+          // Header: Phone + Status
+          const header = document.createElement('div');
+          header.className = 'flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5';
+
+          const identity = document.createElement('div');
+          identity.className = 'min-w-0';
+
+          const phoneHeading = document.createElement('h3');
+          phoneHeading.dir = 'ltr';
+          phoneHeading.className = 'font-mono tabular-nums truncate text-base font-bold text-slate-900 text-right';
+          phoneHeading.textContent = session.displayPhone || `+${session.phoneNumber}`;
+          identity.appendChild(phoneHeading);
+
+          if (session.connectedUser?.name && session.connectedUser.name !== `+${session.phoneNumber}`) {
+            const nameSub = document.createElement('p');
+            nameSub.className = 'mt-0.5 truncate text-xs text-slate-600';
+            nameSub.textContent = session.connectedUser.name;
+            identity.appendChild(nameSub);
+          }
+
+          const visual = getStatusVisual(session.connectionStatus);
+          const statusWrap = document.createElement('div');
+          statusWrap.className = 'flex shrink-0 items-center gap-1.5 text-xs font-semibold';
+
+          const dot = document.createElement('span');
+          dot.className = `h-2 w-2 shrink-0 rounded-full ${visual.dotClass}`;
+          dot.setAttribute('aria-hidden', 'true');
+
+          const statusText = document.createElement('span');
+          statusText.className = `whitespace-nowrap ${visual.textClass}`;
+          statusText.textContent = visual.label;
+
+          statusWrap.appendChild(dot);
+          statusWrap.appendChild(statusText);
+
+          header.appendChild(identity);
+          header.appendChild(statusWrap);
+          topSection.appendChild(header);
+
+          // Status Message or Inline Pairing Code
+          if (session.connectionStatus === 'waiting_pairing' && session.pairingCode) {
+            const codeArea = document.createElement('div');
+            codeArea.className =
+              'mt-3.5 flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2.5';
+
+            const codeTextWrap = document.createElement('div');
+            const codeLabel = document.createElement('p');
+            codeLabel.className = 'text-[11px] font-semibold text-amber-800';
+            codeLabel.textContent = 'رمز الاقتران';
+
+            const codeVal = document.createElement('p');
+            codeVal.dir = 'ltr';
+            codeVal.className = 'font-mono tabular-nums text-lg font-bold tracking-widest text-slate-900';
+            codeVal.textContent = session.pairingCode;
+
+            codeTextWrap.appendChild(codeLabel);
+            codeTextWrap.appendChild(codeVal);
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className =
+              'min-h-[34px] shrink-0 whitespace-nowrap rounded-md border border-amber-300 bg-white px-3 py-1 text-xs font-semibold text-slate-800 transition-colors hover:bg-amber-100/60';
+            copyBtn.textContent = 'نسخ';
+            copyBtn.addEventListener('click', async () => {
+              try {
+                await navigator.clipboard.writeText(session.pairingCode.replace(/-/g, ''));
+                copyBtn.textContent = 'تم';
+                setTimeout(() => {
+                  copyBtn.textContent = 'نسخ';
+                }, 1500);
+              } catch {
+                copyBtn.textContent = 'فشل';
+              }
+            });
+
+            codeArea.appendChild(codeTextWrap);
+            codeArea.appendChild(copyBtn);
+            topSection.appendChild(codeArea);
+          } else {
+            const msgPara = document.createElement('p');
+            msgPara.className = 'mt-3 text-xs leading-relaxed text-slate-500';
+            msgPara.textContent = session.statusMessage || '';
+            topSection.appendChild(msgPara);
+          }
+
+          // Mini Per-Account Stats
+          const miniStats = document.createElement('div');
+          miniStats.className =
+            'mt-3 flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3 text-xs text-slate-600 tabular-nums';
+
+          const s1 = document.createElement('span');
+          s1.textContent = `مشاهدة ${session.stats?.viewedCount ?? 0}`;
+          const sepA = document.createElement('span');
+          sepA.className = 'text-slate-300';
+          sepA.textContent = '·';
+
+          const s2 = document.createElement('span');
+          s2.textContent = `إعجاب ${session.stats?.likedCount ?? 0}`;
+
+          miniStats.appendChild(s1);
+          miniStats.appendChild(sepA);
+          miniStats.appendChild(s2);
+          topSection.appendChild(miniStats);
+
+          // 2 Independent Toggles
+          const togglesWrap = document.createElement('div');
+          togglesWrap.className = 'divide-y divide-slate-100 py-1';
+          togglesWrap.appendChild(
+            createToggleRow(
+              session.phoneNumber,
+              'autoView',
+              'المشاهدة التلقائية',
+              Boolean(session.settings?.autoView)
+            )
+          );
+          togglesWrap.appendChild(
+            createToggleRow(
+              session.phoneNumber,
+              'autoLike',
+              'تفاعل بقلوب ملونة متنوعة 💖',
+              Boolean(session.settings?.autoLike)
+            )
+          );
+
+          topSection.appendChild(togglesWrap);
+
+          // Footer: Disconnect / Delete Session
+          const footer = document.createElement('div');
+          footer.className = 'mt-3 border-t border-slate-100 pt-3.5';
+          const cleanPhone = normalizePhoneNumber(session.phoneNumber);
+
+          if (deletingPhone === cleanPhone) {
+            const busyBtn = document.createElement('button');
+            busyBtn.type = 'button';
+            busyBtn.disabled = true;
+            busyBtn.className =
+              'min-h-[38px] w-full cursor-not-allowed whitespace-nowrap rounded-lg bg-red-600/70 px-3 py-1.5 text-xs font-bold text-white';
+            busyBtn.textContent = 'جاري الفصل والحذف...';
+            footer.appendChild(busyBtn);
+          } else if (pendingDeletePhone === cleanPhone) {
+            const confirmRow = document.createElement('div');
+            confirmRow.className = 'flex items-center gap-2';
+
+            const confirmBtn = document.createElement('button');
+            confirmBtn.type = 'button';
+            confirmBtn.className =
+              'min-h-[38px] flex-1 whitespace-nowrap rounded-lg bg-red-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-red-700';
+            confirmBtn.textContent = 'تأكيد الفصل والحذف';
+            confirmBtn.addEventListener('click', async () => {
+              pendingDeletePhone = null;
+              deletingPhone = cleanPhone;
+              renderAccountsGrid();
+
+              if (socket && socket.connected) {
+                socket.emit('disconnect-session', { phoneNumber: cleanPhone }, (res) => {
+                  deletingPhone = null;
+                  if (res?.ok || res?.phoneNumber) {
+                    removeSessionFromUI(res.phoneNumber || cleanPhone);
+                  } else {
+                    renderAccountsGrid();
+                  }
+                });
+                return;
+              }
+
+              if (!activeBackendUrl || !isValidServerUrl(activeBackendUrl)) {
+                deletingPhone = null;
+                renderAccountsGrid();
+                showError('تعذّر تنفيذ الحذف لعدم ضبط رابط السيرفر السحابي.');
+                return;
+              }
+
+              try {
+                const resp = await fetch(`${activeBackendUrl}/api/sessions/${cleanPhone}/logout`, {
+                  method: 'POST',
+                });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                deletingPhone = null;
+                removeSessionFromUI(cleanPhone);
+              } catch {
+                deletingPhone = null;
+                renderAccountsGrid();
+                showError('تعذّر إتمام فصل الجلسة. تحقق من اتصال السيرفر السحابي.');
+              }
+            });
+
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className =
+              'min-h-[38px] shrink-0 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50';
+            cancelBtn.textContent = 'إلغاء';
+            cancelBtn.addEventListener('click', () => {
+              pendingDeletePhone = null;
+              renderAccountsGrid();
+            });
+
+            confirmRow.appendChild(confirmBtn);
+            confirmRow.appendChild(cancelBtn);
+            footer.appendChild(confirmRow);
+          } else {
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className =
+              'min-h-[38px] w-full whitespace-nowrap rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600';
+            deleteBtn.textContent = 'فصل وحذف الجلسة';
+            deleteBtn.addEventListener('click', () => {
+              pendingDeletePhone = cleanPhone;
+              renderAccountsGrid();
+            });
+            footer.appendChild(deleteBtn);
+          }
+
+          card.appendChild(topSection);
+          card.appendChild(footer);
+          return card;
+        }
+
+        function renderAccountsGrid() {
+          accountsGrid.textContent = '';
+          const allSessions = Array.from(sessionsMap.values()).sort((a, b) =>
+            (b.createdAt || '').localeCompare(a.createdAt || '')
+          );
+          const filtered = allSessions.filter(matchesAccountFilter);
+
+          if (filtered.length === 0) {
+            emptyAccountsState.classList.remove('hidden');
+            return;
+          }
+
+          emptyAccountsState.classList.add('hidden');
+          const fragment = document.createDocumentFragment();
+          for (const session of filtered) {
+            fragment.appendChild(buildAccountCard(session));
+          }
+          accountsGrid.appendChild(fragment);
+        }
+
+        function matchesLogFilter(log) {
+          if (logFilter === 'liked' && !log.liked) return false;
+          if (logFilter === 'viewed' && !log.viewed) return false;
+          if (logFilter === 'error' && log.level !== 'error') return false;
+
+          if (logSearchQuery) {
+            const q = logSearchQuery.toLowerCase();
+            const haystack = `${log.accountPhone || ''} ${log.contactName || ''} ${
+              log.contactPhone || ''
+            } ${log.message || ''}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        }
+
+        function buildLogRow(log) {
+          const row = document.createElement('div');
+          row.className =
+            'flex flex-col gap-2 px-6 py-4 transition-colors duration-150 hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between';
+
+          const rightCol = document.createElement('div');
+          rightCol.className = 'min-w-0 space-y-1';
+
+          const titleLine = document.createElement('div');
+          titleLine.className = 'flex flex-wrap items-center gap-2 text-sm';
+
+          // Linked Account Number performing the action
+          if (log.accountPhone) {
+            const acctLabel = document.createElement('span');
+            acctLabel.className = 'text-xs font-semibold text-emerald-800';
+            acctLabel.textContent = 'الحساب:';
+            titleLine.appendChild(acctLabel);
+
+            const acctNum = document.createElement('span');
+            acctNum.dir = 'ltr';
+            acctNum.className = 'font-mono tabular-nums text-xs font-bold text-emerald-800';
+            acctNum.textContent = log.accountPhone;
+            titleLine.appendChild(acctNum);
+
+            const sep0 = document.createElement('span');
+            sep0.className = 'text-slate-300';
+            sep0.setAttribute('aria-hidden', 'true');
+            sep0.textContent = '·';
+            titleLine.appendChild(sep0);
+          }
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'font-bold text-slate-900 truncate';
+          nameSpan.textContent = log.contactName || 'جهة اتصال';
+          titleLine.appendChild(nameSpan);
+
+          if (log.contactPhone && log.contactPhone !== log.contactName) {
+            const sep = document.createElement('span');
+            sep.className = 'text-slate-300';
+            sep.setAttribute('aria-hidden', 'true');
+            sep.textContent = '·';
+            titleLine.appendChild(sep);
+
+            const phoneSpan = document.createElement('span');
+            phoneSpan.dir = 'ltr';
+            phoneSpan.className = 'font-mono tabular-nums text-xs text-slate-500';
+            phoneSpan.textContent = log.contactPhone;
+            titleLine.appendChild(phoneSpan);
+          }
+
+          if (log.mediaType) {
+            const sep2 = document.createElement('span');
+            sep2.className = 'text-slate-300';
+            sep2.setAttribute('aria-hidden', 'true');
+            sep2.textContent = '·';
+            titleLine.appendChild(sep2);
+
+            const typeSpan = document.createElement('span');
+            typeSpan.className = 'text-xs text-slate-500';
+            typeSpan.textContent = log.mediaType;
+            titleLine.appendChild(typeSpan);
+          }
+
+          const messageLine = document.createElement('p');
+          messageLine.className = 'text-sm';
+          if (log.level === 'error') {
+            messageLine.classList.add('text-red-700', 'font-medium');
+          } else if (log.level === 'warning') {
+            messageLine.classList.add('text-amber-700', 'font-medium');
+          } else if (log.liked || log.viewed) {
+            messageLine.classList.add('text-emerald-700', 'font-medium');
+          } else {
+            messageLine.classList.add('text-slate-600');
+          }
+          messageLine.textContent = log.message || '';
+
+          rightCol.appendChild(titleLine);
+          rightCol.appendChild(messageLine);
+
+          const leftCol = document.createElement('div');
+          leftCol.className = 'flex shrink-0 items-center gap-3 text-xs text-slate-500';
+
+          const statusSummary = document.createElement('span');
+          statusSummary.className = 'font-medium';
+          const summaryParts = [];
+          if (log.viewed) summaryParts.push('مشاهدة');
+          if (log.liked) summaryParts.push(`تفاعل ${log.likedEmoji || '❤️'}`);
+          if (summaryParts.length > 0) {
+            statusSummary.textContent = summaryParts.join(' + ');
+          } else {
+            statusSummary.textContent = log.level === 'error' ? 'تنبيه خطأ' : 'حدث نظام';
+          }
+
+          const sep3 = document.createElement('span');
+          sep3.className = 'text-slate-300';
+          sep3.setAttribute('aria-hidden', 'true');
+          sep3.textContent = '·';
+
+          const timeSpan = document.createElement('time');
+          timeSpan.dateTime = log.timestamp;
+          timeSpan.dir = 'ltr';
+          timeSpan.className = 'font-mono tabular-nums text-slate-500';
+          timeSpan.textContent = formatTime(log.timestamp);
+
+          leftCol.appendChild(statusSummary);
+          leftCol.appendChild(sep3);
+          leftCol.appendChild(timeSpan);
+
+          row.appendChild(rightCol);
+          row.appendChild(leftCol);
+          return row;
+        }
+
+        function renderLogsUI() {
+          logContainer.textContent = '';
+          const filtered = logs.filter(matchesLogFilter);
+
+          if (filtered.length === 0) {
+            emptyLogState.classList.remove('hidden');
+            return;
+          }
+
+          emptyLogState.classList.add('hidden');
+          const fragment = document.createDocumentFragment();
+          for (const item of filtered) {
+            fragment.appendChild(buildLogRow(item));
+          }
+          logContainer.appendChild(fragment);
+        }
+
+        function showServerConfigBanner(mode, customMessage = '') {
+          if (mode === 'hidden') {
+            serverConfigBanner.classList.add('hidden');
+            return;
+          }
+          if (mode === 'needs_config') {
+            serverBannerTitle.textContent = 'يلزم ضبط رابط السيرفر السحابي الدائم';
+            serverBannerMessage.textContent =
+              customMessage ||
+              'هذه النسخة تعمل خارج نطاق الخادم المباشر. افتح إعدادات السيرفر وأدخل رابط خادم Node.js الدائم (https://...) لتفعيل الربط والمزامنة الفورية.';
+          } else {
+            serverBannerTitle.textContent = 'تعذّر الوصول إلى السيرفر السحابي';
+            serverBannerMessage.textContent =
+              customMessage ||
+              `تعذّر الاتصال بالرابط (${activeBackendUrl}). تأكد من تشغيل الخادم على استضافة دائمة ومن استجابة /api/state ثم أعد الاختبار من إعدادات السيرفر.`;
+          }
+          serverConfigBanner.classList.remove('hidden');
+        }
+
+        function setConnectionStatus(state) {
+          if (state === 'connected') {
+            socketDot.className = 'h-2 w-2 shrink-0 rounded-full bg-emerald-500';
+            socketIndicator.textContent = 'متصل بالسحابة';
+            socketIndicator.className = 'whitespace-nowrap text-xs font-semibold text-emerald-700';
+            showServerConfigBanner('hidden');
+          } else if (state === 'waking') {
+            socketDot.className = 'h-2 w-2 shrink-0 rounded-full bg-amber-500 animate-pulse';
+            socketIndicator.textContent = 'جاري إيقاظ السيرفر...';
+            socketIndicator.className = 'whitespace-nowrap text-xs font-medium text-amber-700';
+          } else if (state === 'needs_config') {
+            socketDot.className = 'h-2 w-2 shrink-0 rounded-full bg-amber-500';
+            socketIndicator.textContent = 'بانتظار ضبط السيرفر';
+            socketIndicator.className = 'whitespace-nowrap text-xs font-medium text-amber-800';
+            showServerConfigBanner('needs_config');
+          } else if (state === 'unreachable') {
+            socketDot.className = 'h-2 w-2 shrink-0 rounded-full bg-red-500';
+            socketIndicator.textContent = 'تعذّر الوصول للسيرفر';
+            socketIndicator.className = 'whitespace-nowrap text-xs font-semibold text-red-700';
+            showServerConfigBanner('unreachable');
+          } else {
+            socketDot.className = 'h-2 w-2 shrink-0 rounded-full bg-amber-400 animate-pulse';
+            socketIndicator.textContent = 'جاري المزامنة...';
+            socketIndicator.className = 'whitespace-nowrap text-xs text-slate-600';
+          }
+        }
+
+        function setServerTestResult(type, message) {
+          if (!message) {
+            serverTestResult.classList.add('hidden');
+            serverTestResult.textContent = '';
+            return;
+          }
+          serverTestResult.classList.remove(
+            'hidden',
+            'border-emerald-200',
+            'bg-emerald-50',
+            'text-emerald-800',
+            'border-red-200',
+            'bg-red-50',
+            'text-red-800',
+            'border-amber-200',
+            'bg-amber-50',
+            'text-amber-900'
+          );
+          if (type === 'success') {
+            serverTestResult.classList.add('border-emerald-200', 'bg-emerald-50', 'text-emerald-800');
+          } else if (type === 'error') {
+            serverTestResult.classList.add('border-red-200', 'bg-red-50', 'text-red-800');
+          } else {
+            serverTestResult.classList.add('border-amber-200', 'bg-amber-50', 'text-amber-900');
+          }
+          serverTestResult.textContent = message;
+        }
+
+        function updateModalPreviewWarning(urlCandidate) {
+          const clean = sanitizeServerUrl(urlCandidate);
+          if (clean && isValidServerUrl(clean) && isTemporaryPreviewUrl(clean)) {
+            serverModalPreviewWarning.classList.remove('hidden');
+          } else if (!clean && isStandaloneOrApk) {
+            serverModalPreviewWarning.classList.remove('hidden');
+          } else {
+            serverModalPreviewWarning.classList.add('hidden');
+          }
+        }
+
+        function openServerModal() {
+          currentActiveServerUrl.textContent = activeBackendUrl || 'غير مضبوط بعد';
+          runtimeEnvironmentLabel.textContent = isStandaloneOrApk
+            ? 'تطبيق مستقل / APK'
+            : 'متصفح ويب مباشر';
+          customServerUrlInput.value = activeBackendUrl || '';
+          setServerTestResult('', '');
+          updateModalPreviewWarning(customServerUrlInput.value);
+          serverSettingsModal.classList.remove('hidden');
+          serverSettingsModal.classList.add('flex');
+          customServerUrlInput.focus();
+        }
+
+        function closeServerModal() {
+          serverSettingsModal.classList.add('hidden');
+          serverSettingsModal.classList.remove('flex');
+        }
+
+        async function testServerConnection(rawUrl) {
+          const cleanUrl = sanitizeServerUrl(rawUrl);
+          if (!isValidServerUrl(cleanUrl)) {
+            setServerTestResult(
+              'error',
+              'يرجى إدخال رابط صحيح يبدأ بـ https:// أو http:// مثل https://your-bot.onrender.com'
+            );
+            return false;
+          }
+
+          testServerBtn.disabled = true;
+          testServerBtn.textContent = 'جاري الاختبار...';
+          setServerTestResult('info', 'جاري التحقق من /api/state واتصال Socket.IO...');
+
+          let apiData = null;
+          try {
+            const resp = await fetch(`${cleanUrl}/api/state`, {
+              method: 'GET',
+              headers: { Accept: 'application/json' },
+              signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined,
+            });
+            if (!resp.ok) {
+              throw new Error(`HTTP ${resp.status}`);
+            }
+            apiData = await resp.json();
+          } catch (err) {
+            testServerBtn.disabled = false;
+            testServerBtn.textContent = 'اختبار الاتصال';
+            setServerTestResult(
+              'error',
+              `فشل فحص /api/state (${err?.message || 'تعذّر الوصول'}). تأكد من أن الخادم يعمل ويدعم CORS.`
+            );
+            return false;
+          }
+
+          if (typeof io !== 'function') {
+            testServerBtn.disabled = false;
+            testServerBtn.textContent = 'اختبار الاتصال';
+            setServerTestResult(
+              'success',
+              `استجاب /api/state بنجاح (HTTP 200 · الحسابات النشطة: ${apiData?.sessions?.length ?? 0}).`
+            );
+            return true;
+          }
+
+          const socketOk = await new Promise((resolve) => {
+            let settled = false;
+            const probe = io(cleanUrl, {
+              reconnection: false,
+              transports: ['websocket', 'polling'],
+              timeout: 8000,
+              forceNew: true,
+            });
+
+            const finish = (ok) => {
+              if (settled) return;
+              settled = true;
+              try {
+                probe.removeAllListeners();
+                probe.disconnect();
+              } catch {
+                // Ignore cleanup error
+              }
+              resolve(ok);
+            };
+
+            const timer = setTimeout(() => finish(false), 8500);
+            probe.on('connect', () => {
+              clearTimeout(timer);
+              finish(true);
+            });
+            probe.on('connect_error', () => {
+              clearTimeout(timer);
+              finish(false);
+            });
+          });
+
+          testServerBtn.disabled = false;
+          testServerBtn.textContent = 'اختبار الاتصال';
+
+          if (socketOk) {
+            setServerTestResult(
+              'success',
+              `الاتصال ممتاز! استجاب /api/state (HTTP 200 · الحسابات: ${apiData?.sessions?.length ?? 0}) واتصل Socket.IO بنجاح.`
+            );
+            return true;
+          }
+
+          setServerTestResult(
+            'error',
+            'استجاب /api/state لكن فشل اتصال Socket.IO الفوري. تأكد من تفعيل WebSockets في الاستضافة.'
+          );
+          return false;
+        }
+
+        async function fetchInitialApiState(targetUrl) {
+          if (!targetUrl || !isValidServerUrl(targetUrl)) return false;
+          try {
+            const response = await fetch(`${targetUrl}/api/state`, {
+              method: 'GET',
+              headers: { Accept: 'application/json' },
+            });
+            if (!response.ok) return false;
+            const state = await response.json();
+            maxSessions = state.maxSessions || maxSessions;
+            if (Array.isArray(state.sessions)) {
+              sessionsMap.clear();
+              for (const s of state.sessions) {
+                sessionsMap.set(s.phoneNumber, s);
+              }
+            }
+            if (state.globalStats) {
+              globalStats = state.globalStats;
+            }
+            renderGlobalStats();
+            renderPairingCodeBanner();
+            renderAccountsGrid();
+            return true;
+          } catch {
+            return false;
+          }
+        }
+
+        function stopHeartbeat() {
+          if (heartbeatTimer) {
+            clearInterval(heartbeatTimer);
+            heartbeatTimer = null;
+          }
+        }
+
+        function startHeartbeat() {
+          stopHeartbeat();
+          heartbeatTimer = setInterval(async () => {
+            if (!activeBackendUrl || !isValidServerUrl(activeBackendUrl)) return;
+            if (document.visibilityState === 'hidden') return;
+            try {
+              const resp = await fetch(`${activeBackendUrl}/health`, {
+                method: 'GET',
+                cache: 'no-store',
+                signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined,
+              });
+              if (resp.ok && socket && !socket.connected) {
+                socket.connect();
+              }
+            } catch {
+              // Socket.IO reconnection loop handles retries automatically
+            }
+          }, 30000);
+        }
+
+        function connectToBackend(targetUrl) {
+          const cleanTarget = sanitizeServerUrl(targetUrl);
+          activeBackendUrl = cleanTarget;
+          reconnectAttemptCount = 0;
+
+          if (socket) {
+            try {
+              socket.removeAllListeners();
+              socket.disconnect();
+            } catch {
+              // Ignore cleanup errors
+            }
+            socket = null;
+          }
+          stopHeartbeat();
+
+          if (!cleanTarget || !isValidServerUrl(cleanTarget)) {
+            setConnectionStatus('needs_config');
+            if (currentActiveServerUrl) {
+              currentActiveServerUrl.textContent = 'غير مضبوط بعد';
+            }
+            return;
+          }
+
+          if (currentActiveServerUrl) {
+            currentActiveServerUrl.textContent = cleanTarget;
+          }
+
+          if (typeof io !== 'function') {
+            setConnectionStatus('unreachable');
+            return;
+          }
+
+          setConnectionStatus('syncing');
+          startHeartbeat();
+
+          socket = io(cleanTarget, {
+            reconnection: true,
+            reconnectionAttempts: Infinity,
+            reconnectionDelay: 1000,
+            reconnectionDelayMax: 5000,
+            transports: ['websocket', 'polling'],
+            timeout: 20000,
+          });
+
+          socket.on('connect', () => {
+            reconnectAttemptCount = 0;
+            setConnectionStatus('connected');
+            showError('');
+            fetchInitialApiState(cleanTarget);
+
+            if (pendingPairingPhone) {
+              const queuedPhone = pendingPairingPhone;
+              pendingPairingPhone = null;
+              requestCodeBtn.disabled = true;
+              requestCodeBtn.textContent = 'جاري الطلب...';
+              socket.emit('request-pairing', { phoneNumber: queuedPhone });
+            }
+          });
+
+          socket.on('disconnect', () => {
+            setConnectionStatus('syncing');
+          });
+
+          socket.io.on('reconnect_attempt', (attempt) => {
+            reconnectAttemptCount = attempt;
+            if (attempt >= 2 && attempt < 6) {
+              setConnectionStatus('waking');
+            } else if (attempt >= 6) {
+              setConnectionStatus('unreachable');
+            } else {
+              setConnectionStatus('syncing');
+            }
+          });
+
+          socket.on('connect_error', () => {
+            if (reconnectAttemptCount >= 6) {
+              setConnectionStatus('unreachable');
+            } else if (reconnectAttemptCount >= 2) {
+              setConnectionStatus('waking');
+            } else {
+              setConnectionStatus('syncing');
+            }
+          });
+
+          socket.on('bot-state', (state) => {
+            maxSessions = state.maxSessions || 100;
+            sessionsMap.clear();
+            for (const s of state.sessions || []) {
+              sessionsMap.set(s.phoneNumber, s);
+            }
+            globalStats = state.globalStats || globalStats;
+            logs = state.logs || [];
+
+            showError('');
+            renderGlobalStats();
+            renderPairingCodeBanner();
+            renderAccountsGrid();
+            renderLogsUI();
+          });
+
+          socket.on('session-updated', (session) => {
+            sessionsMap.set(session.phoneNumber, session);
+            requestCodeBtn.disabled = false;
+            requestCodeBtn.textContent = 'طلب رمز الربط';
+
+            renderGlobalStats();
+            renderPairingCodeBanner();
+            renderAccountsGrid();
+          });
+
+          socket.on('session-removed', (payload) => {
+            removeSessionFromUI(payload?.phoneNumber);
+          });
+
+          socket.on('sessions_update', (state) => {
+            maxSessions = state?.maxSessions || maxSessions;
+            sessionsMap.clear();
+            for (const s of state?.sessions || []) {
+              sessionsMap.set(s.phoneNumber, s);
+            }
+            if (state?.globalStats) {
+              globalStats = state.globalStats;
+            } else {
+              globalStats.activeAccounts = sessionsMap.size;
+              globalStats.connectedAccounts = Array.from(sessionsMap.values()).filter(
+                (s) => s.connectionStatus === 'connected'
+              ).length;
+            }
+            if (deletingPhone && !sessionsMap.has(deletingPhone)) {
+              deletingPhone = null;
+            }
+            if (pendingDeletePhone && !sessionsMap.has(pendingDeletePhone)) {
+              pendingDeletePhone = null;
+            }
+
+            renderGlobalStats();
+            renderPairingCodeBanner();
+            renderAccountsGrid();
+          });
+
+          socket.on('pairing-code', (payload) => {
+            showError('');
+            requestCodeBtn.disabled = false;
+            requestCodeBtn.textContent = 'طلب رمز الربط';
+            phoneInput.value = '';
+            activeLatestPairing = {
+              phoneNumber: payload.phoneNumber,
+              displayPhone: payload.displayPhone || `+${payload.phoneNumber}`,
+              code: payload.code,
+            };
+            renderPairingCodeBanner();
+          });
+
+          socket.on('pairing-error', (payload) => {
+            showError(payload?.message || 'حدث خطأ أثناء طلب رمز الربط');
+            requestCodeBtn.disabled = false;
+            requestCodeBtn.textContent = 'طلب رمز الربط';
+          });
+
+          socket.on('stats-update', (stats) => {
+            globalStats = stats;
+            renderGlobalStats();
+          });
+
+          socket.on('activity-log', (item) => {
+            if (logs.some((existing) => existing.id === item.id)) {
+              return;
+            }
+            logs = [item, ...logs].slice(0, 200);
+            renderLogsUI();
+          });
+
+          socket.on('logs-cleared', () => {
+            logs = [];
+            renderLogsUI();
+          });
+        }
+
+        connectToBackend(activeBackendUrl);
+
+        window.addEventListener('online', () => {
+          if (activeBackendUrl && socket && !socket.connected) {
+            setConnectionStatus('syncing');
+            socket.connect();
+          } else if (activeBackendUrl) {
+            fetchInitialApiState(activeBackendUrl);
+          }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && activeBackendUrl) {
+            if (socket && !socket.connected) {
+              setConnectionStatus('syncing');
+              socket.connect();
+            } else {
+              fetchInitialApiState(activeBackendUrl);
+            }
+          }
+        });
+
+        // Cloud Server Settings Modal Events
+        openServerSettingsBtn.addEventListener('click', openServerModal);
+        bannerOpenSettingsBtn.addEventListener('click', openServerModal);
+        closeServerModalBtn.addEventListener('click', closeServerModal);
+        serverSettingsModal.addEventListener('click', (e) => {
+          if (e.target === serverSettingsModal) {
+            closeServerModal();
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !serverSettingsModal.classList.contains('hidden')) {
+            closeServerModal();
+          }
+        });
+        customServerUrlInput.addEventListener('input', () => {
+          updateModalPreviewWarning(customServerUrlInput.value);
+          setServerTestResult('', '');
+        });
+        testServerBtn.addEventListener('click', () => {
+          testServerConnection(customServerUrlInput.value);
+        });
+        saveServerBtn.addEventListener('click', () => {
+          const cleanUrl = sanitizeServerUrl(customServerUrlInput.value);
+          if (!isValidServerUrl(cleanUrl)) {
+            setServerTestResult(
+              'error',
+              'رابط غير صالح. يجب أن يبدأ بـ https:// أو http:// (مثال: https://your-bot.onrender.com).'
+            );
+            return;
+          }
+          if (isStandaloneOrApk && isTemporaryPreviewUrl(cleanUrl)) {
+            setServerTestResult(
+              'error',
+              'لا يمكن اعتماد رابط معاينة مؤقت (*.run.app أو localhost) داخل تطبيق APK. أدخل رابط خادمك السحابي الدائم.'
+            );
+            return;
+          }
+          try {
+            localStorage.setItem(STORAGE_SERVER_URL_KEY, cleanUrl);
+          } catch {
+            // Ignore localStorage quota restrictions if any
+          }
+          connectToBackend(cleanUrl);
+          closeServerModal();
+        });
+        resetServerBtn.addEventListener('click', () => {
+          try {
+            localStorage.removeItem(STORAGE_SERVER_URL_KEY);
+          } catch {
+            // Ignore storage errors
+          }
+          const fallbackUrl = getConfiguredDefaultUrl();
+          customServerUrlInput.value = fallbackUrl;
+          updateModalPreviewWarning(fallbackUrl);
+          connectToBackend(fallbackUrl);
+          if (fallbackUrl) {
+            setServerTestResult('success', `تمت إعادة الضبط إلى الرابط الافتراضي: ${fallbackUrl}`);
+          } else {
+            setServerTestResult('info', 'تم مسح الرابط المخصص. أدخل رابط خادم سحابي دائم لحفظه.');
+          }
+        });
+
+        // UI Event Handlers
+        phoneInput.addEventListener('input', () => {
+          const cleanedLive = phoneInput.value.replace(/[\s+\-()]/g, '');
+          if (phoneInput.value !== cleanedLive) {
+            phoneInput.value = cleanedLive;
+          }
+        });
+
+        pairingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          showError('');
+          const cleanedPhone = normalizePhoneNumber(phoneInput.value);
+          phoneInput.value = cleanedPhone;
+
+          if (!cleanedPhone || cleanedPhone.length < 7 || cleanedPhone.length > 15) {
+            showError('يرجى إدخال رقم الهاتف مع رمز الدولة (7 إلى 15 رقماً، بدون علامة +).');
+            return;
+          }
+          if (!activeBackendUrl || !isValidServerUrl(activeBackendUrl)) {
+            showError('لم يتم ضبط رابط السيرفر السحابي بعد. افتح "إعدادات السيرفر" وأدخل رابط الخادم أولاً.');
+            openServerModal();
+            return;
+          }
+          if (!socket || !socket.connected) {
+            pendingPairingPhone = cleanedPhone;
+            requestCodeBtn.disabled = true;
+            requestCodeBtn.textContent = 'جاري إيقاظ السيرفر...';
+            showError('السيرفر قيد المزامنة أو الاستيقاظ حالياً؛ تم وضع طلبك في الانتظار وسيُرسل فور الاتصال.');
+            if (socket) {
+              socket.connect();
+            }
+            return;
+          }
+          requestCodeBtn.disabled = true;
+          requestCodeBtn.textContent = 'جاري الطلب...';
+          socket.emit('request-pairing', { phoneNumber: cleanedPhone });
+        });
+
+        copyCodeBtn.addEventListener('click', async () => {
+          const code = activeLatestPairing?.code || pairingCodeValue.textContent;
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code.replace(/-/g, ''));
+            copyCodeBtn.textContent = 'تم النسخ';
+            setTimeout(() => {
+              copyCodeBtn.textContent = 'نسخ الرمز';
+            }, 1800);
+          } catch {
+            copyCodeBtn.textContent = 'تعذّر النسخ';
+          }
+        });
+
+        async function copyTextWithFallback(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch {
+              // Fall back to execCommand below
+            }
+          }
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          textarea.style.pointerEvents = 'none';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          let copied = false;
+          try {
+            copied = document.execCommand('copy');
+          } catch {
+            copied = false;
+          }
+          document.body.removeChild(textarea);
+          return copied;
+        }
+
+        if (copyHtmlBtn) {
+          copyHtmlBtn.addEventListener('click', async () => {
+            const fullHtml = `<!DOCTYPE html>\n${document.documentElement.outerHTML}`;
+            const ok = await copyTextWithFallback(fullHtml);
+            if (ok) {
+              if (copyHtmlToast) {
+                copyHtmlToast.textContent = 'تم نسخ الكود بنجاح!';
+                copyHtmlToast.classList.remove('hidden');
+              }
+              copyHtmlBtn.textContent = 'تم نسخ الكود بنجاح!';
+              if (copyHtmlTimer) clearTimeout(copyHtmlTimer);
+              copyHtmlTimer = setTimeout(() => {
+                if (copyHtmlToast) copyHtmlToast.classList.add('hidden');
+                copyHtmlBtn.textContent = 'نسخ كود HTML';
+              }, 2500);
+            } else if (copyHtmlToast) {
+              copyHtmlToast.textContent = 'تعذّر النسخ التلقائي';
+              copyHtmlToast.classList.remove('hidden');
+            }
+          });
+        }
+
+        headerPrimaryAction.addEventListener('click', () => {
+          document.getElementById('pairing-section').scrollIntoView({ behavior: 'smooth' });
+          phoneInput.focus();
+        });
+
+        accountSearchInput.addEventListener('input', (e) => {
+          accountSearchQuery = e.target.value.trim();
+          renderAccountsGrid();
+        });
+
+        accountFilterTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            accountFilter = tab.getAttribute('data-account-filter') || 'all';
+            accountFilterTabs.forEach((btn) => {
+              const isSelected = btn === tab;
+              if (isSelected) {
+                btn.className =
+                  'account-filter-tab min-h-[32px] whitespace-nowrap rounded-md bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm transition-colors';
+              } else {
+                btn.className =
+                  'account-filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900';
+              }
+            });
+            renderAccountsGrid();
+          });
+        });
+
+        clearLogsBtn.addEventListener('click', () => {
+          if (socket) {
+            socket.emit('clear-logs');
+          }
+        });
+
+        logSearchInput.addEventListener('input', (e) => {
+          logSearchQuery = e.target.value.trim();
+          renderLogsUI();
+        });
+
+        filterTabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            logFilter = tab.getAttribute('data-filter') || 'all';
+            filterTabs.forEach((btn) => {
+              const isSelected = btn === tab;
+              if (isSelected) {
+                btn.className =
+                  'filter-tab min-h-[32px] whitespace-nowrap rounded-md bg-white px-3 py-1 text-xs font-semibold text-slate-900 shadow-sm transition-colors';
+              } else {
+                btn.className =
+                  'filter-tab min-h-[32px] whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-slate-600 transition-colors hover:text-slate-900';
+              }
+            });
+            renderLogsUI();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

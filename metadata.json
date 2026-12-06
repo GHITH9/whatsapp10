@@ -1,0 +1,8 @@
+{
+  "name": "أتمتة حالات واتساب - WhatsApp Status Auto-Liker",
+  "description": "تطبيق ويب متكامل لربط حساب واتساب عبر رمز الاقتران، ومشاهدة الحالات والإعجاب بها تلقائياً بالقلب الأحمر مع سجل نشاط فوري.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

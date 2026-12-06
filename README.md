@@ -1,11 +1,75 @@
-<div align="center">
+# أتمتة حالات واتساب — لوحة الإدارة متعددة الحسابات (WhatsApp Status Automation)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+تطبيق ويب متكامل باللغة العربية (**RTL**) لإدارة حتى **100 حساب واتساب** عبر رمز الاقتران (**Pairing Code**)، مبني على **Node.js + Express + Socket.IO + @whiskeysockets/baileys** مع حفظ دائم للحالة والجلسات على القرص (`DATA_DIR`) وواجهة مرنة تدعم العمل في المتصفح أو داخل تطبيق **Android APK** مع نافذة **إعدادات السيرفر السحابي**.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## المميزات الأساسية
+- **ربط متعدد الحسابات (حتى 100 حساب):** إدخال رقم الهاتف مع رمز الدولة وتوحيد الأرقام العربية/الفارسية تلقائياً وإصدار رمز اقتران من 8 خانات.
+- **مفاتيح تحكم مستقلة لكل حساب:** تفعيل/إيقاف **المشاهدة التلقائية** (`autoView`) و**التفاعل بقلوب ملونة متنوعة** (`autoLike` دون تكرار نفس اللون مرتين متتاليتين)، مع زر فصل وحذف الجلسة بخطوتين آمنتين.
+- **تخزين دائم على القرص (`DATA_DIR`):** حفظ سجل النشاط والإحصائيات وإعدادات الحسابات في `app-state.json` وجلسات بايليز داخل مجلد `DATA_DIR/sessions` (أو عبر `MONGODB_URI` اختيارياً) لضمان بقائها بعد إعادة التشغيل.
+- **إعدادات السيرفر السحابي واتصال مرن:** نافذة مخصصة لفحص `/api/state` وSocket.IO، وحفظ رابط الخادم في `localStorage`، وإعادة الاتصال التلقائي مع طابور انتظار للطلبات عند استيقاظ الخادم.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+---
 
-</div>
+## هيكل المشروع
+- `package.json` — التبعيات وإعدادات التشغيل (`npm start` / `node server.js`).
+- `server.js` — خادم Express + Socket.IO + حفظ الحالة في `DATA_DIR` + تكامل `@whiskeysockets/baileys`.
+- `public/index.html` — الواجهة العربية المتجاوبة (`dir="rtl"`) شاملةً نافذة إعدادات السيرفر ومنطق إعادة الاتصال المرن.
+- `.env.example` — قوالب متغيرات البيئة (`DATA_DIR`, `SESSIONS_DIR`, `MONGODB_URI`, `RENDER_EXTERNAL_URL`).
+
+---
+
+## 1. النشر الدائم على خادم Node.js مع تخزين دائم (`DATA_DIR`)
+
+### لماذا الخادم الدائم ضروري؟
+- خطط الاستضافة المجانية قد تُدخل الخادم في وضع السكون (**Sleep**) بعد فترة من الخمول، كما أن أنظمة الملفات المؤقتة تمسح الجلسات عند إعادة التشغيل.
+- لتفادي فقدان الجلسات أو انقطاع مراقبة الحالات:
+  1. استخدم خادماً يعمل بشكل دائم (**VPS** مع `PM2`، أو **Railway / Render / Fly.io** مع قرص دائم **Persistent Disk / Volume**).
+  2. اربط القرص الدائم بمسار مثل `/data` واضبط متغير البيئة:
+     ```env
+     DATA_DIR=/data
+     ```
+  3. في حال استخدام Render أو استضافة تمنح رابطاً خارجياً، أضف `RENDER_EXTERNAL_URL=https://your-service.onrender.com` لتفعيل فحص `/health` الدوري.
+  4. (اختياري) يمكن أيضاً إضافة `MONGODB_URI` لحفظ بيانات اعتماد الجلسات في قاعدة بيانات MongoDB.
+
+### التشغيل محلياً أو على VPS باستخدام PM2
+```bash
+npm install
+export DATA_DIR=./data
+npm start
+```
+للتشغيل الدائم على VPS عبر PM2:
+```bash
+npm install -g pm2
+DATA_DIR=/var/lib/whatsapp-bot-data pm2 start server.js --name whatsapp-status-bot
+pm2 save
+pm2 startup
+```
+
+---
+
+## 2. تكامل `@whiskeysockets/baileys` والقيود الواقعية المهمة
+
+يستخدم الخادم (`server.js`) مكتبة `@whiskeysockets/baileys` لتنفيذ:
+- إصدار رمز الاقتران الحقيقي عبر `sock.requestPairingCode(phoneNumber)`.
+- الاستماع إلى أحداث الحالات (`messages.upsert` حيث `remoteJid === 'status@broadcast'`).
+- تنفيذ المشاهدة عبر `sock.readMessages([msg.key])` وإرسال تفاعل القلب عبر `sock.sendMessage('status@broadcast', { react: ... })`.
+
+> **ملاحظة تقنية وأمنية مهمة:**
+> 1. تشغيل أتمتة واتساب لا يمكن أن يتم من المتصفح أو من ملف HTML/APK ثابت بمفرده؛ بل يتطلب **خادم Node.js فعلياً** متصلاً بالإنترنت بشكل مستمر لتشغيل بروتوكول WhatsApp Web عبر Socket.
+> 2. استخدام الأدوات غير الرسمية للأتمتة يخضع لسياسات منصة واتساب؛ الإفراط في التفاعل أو إساءة الاستخدام قد يعرّض الحسابات للتقييد أو الحظر، لذا يجب استخدام الأداة بمسؤولية وعلى حسابات تملك الصلاحية الكاملة لإدارتها.
+
+---
+
+## 3. إعداد رابط الخادم قبل بناء تطبيق APK والتحقق من `/api/state`
+
+1. **لا تستخدم روابط المعاينة المؤقتة (`*.run.app` أو `localhost`) داخل APK:** لأنها تتوقف عند إغلاق جلسة المعاينة ولن تعمل من هاتف المستخدم.
+2. قبل تغليف `public/index.html` في APK (أو من داخل التطبيق):
+   - يمكنك وضع رابط خادمك الدائم مباشرة في المتغير `DEFAULT_CLOUD_SERVER_URL` أعلى `<script>` في `public/index.html` (مثل `https://your-whatsapp-bot.onrender.com`).
+   - أو تركه فارغاً وضبطه داخل التطبيق من زر **"إعدادات السيرفر"** ثم الضغط على **"اختبار الاتصال"** و**"حفظ وتطبيق"**.
+3. **التحقق من الجاهزية قبل التغليف:** افتح الرابط التالي في المتصفح أو عبر `curl` وتأكد من عودة **HTTP 200** واستجابة JSON صالحة:
+   ```bash
+   curl -i https://YOUR-PERMANENT-SERVER-URL/api/state
+   ```
+   يجب أن ترى `HTTP/2 200` مع حقول `maxSessions` و`sessions` و`globalStats`.
